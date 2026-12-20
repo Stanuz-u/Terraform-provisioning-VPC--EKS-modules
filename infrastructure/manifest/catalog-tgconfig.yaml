@@ -1,0 +1,35 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: catalog-tgconfig
+  namespace: retail
+spec:
+  targetReference:
+    name: catalog
+    kind: Service
+  defaultConfiguration:
+    targetType: ip
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /health
+      matcher:
+        httpCode: "200"
+
+---
+
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: ui-v2-tgconfig
+  namespace: retail
+spec:
+  targetReference:
+    kind: Service
+    name: ui-v2
+  defaultConfiguration:
+    targetType: ip
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /
+      matcher:
+        httpCode: "200-399"

@@ -35,7 +35,7 @@ module "eks" {
     retail_workers = {
       name = "retail-workers"
 
-      instance_types = ["t3.small"]
+      instance_types = ["m7i-flex.large"]
 
       min_size     = 2
       desired_size = 2

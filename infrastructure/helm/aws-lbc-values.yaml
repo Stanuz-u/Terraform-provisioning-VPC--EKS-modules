@@ -1,0 +1,13 @@
+clusterName: retail-store-cluster
+
+region: eu-north-1
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+
+defaultTargetType: ip
+
+controllerConfig:
+  featureGates:
+    ALBGatewayAPI: true

@@ -1,0 +1,72 @@
+
+# Route 1: Storefront
+# No hostname restriction: use the ALB DNS name directly.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: retail-ui-route
+  namespace: retail
+spec:
+  parentRefs:
+    - name: retail-gateway
+      namespace: gateway-system
+      sectionName: http
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: ui
+          port: 80
+          weight: 0
+        - name: ui-v2
+          port: 80
+          weight: 100
+---
+# Route 2: Catalog diagnostic
+# Only accepts the specified hostname and exact /health path.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalog-diagnostic
+  namespace: retail
+spec:
+  parentRefs:
+    - name: retail-gateway
+      namespace: gateway-system
+      sectionName: http
+  hostnames:
+    - stanley-lab.storehealth.test
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /health
+      backendRefs:
+        - name: catalog
+          port: 80
+ 
+---
+# Route 3: Lab diagnostic
+# Uses /health directly, avoiding the need for URL rewriting.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalog-lab-diagnostic
+  namespace: retail
+spec:
+  parentRefs:
+    - name: retail-gateway
+      namespace: gateway-system
+      sectionName: http
+  hostnames:
+    - stanley-lab.storehealth.test
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /health
+      backendRefs:
+        - name: catalog
+          port: 80
