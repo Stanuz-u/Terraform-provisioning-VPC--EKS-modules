@@ -16,3 +16,5 @@ tfplan
 # Crash logs
 crash.log
 crash.*.log
+
+*csv
