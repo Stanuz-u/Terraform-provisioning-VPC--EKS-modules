@@ -153,7 +153,7 @@ EBS CSI Driver integration using IAM Roles for Service Accounts (IRSA).
 An encrypted gp3 StorageClass with WaitForFirstConsumer.
 Connect the private suubnet to the EKS
 
-![alt text](./screenshot/AWS-Terraform-Infrastructure-Overview.png)
+![alt text](./screenshot/AWS-Terraform-Infrastructure-Overview.PNG)
 
 ## Validation Workflow
 
@@ -177,9 +177,12 @@ steps includes;
     Verify using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
     - kubectl api-resources --api-group=gateway.k8s.aws for TargetGroupConfiguration, LoadBalancerConfiguration
     
+    
     ![alt text](./screenshot/inspect-resourse-gateway-API.png)
 
+  
   - Installer the ALB controller using helm and verify using kubectl get deployment aws-load-balancer-controller -n kube-system
+    
     
     ![alt text](./screenshot/service-controller.PNG)
 
@@ -203,8 +206,9 @@ steps includes;
 
 [Demo AWS retail app](./screenshot/portforward-deploy.mp4)
 
+
 ### 05 Connect Retail app-Load Balancer (ALB)-Kubernetes Gateway API.
-- create a yaml file ![alb-gateway.yaml](manifest/alb-gateway.yaml) containing configurations for GatewayClass, Gateway, HTTPRoute TargetGroupConfiguration and LoadBalancerConfiguration
+- Created a yaml file alb-gateway.yaml containing configurations for GatewayClass, Gateway, HTTPRoute TargetGroupConfiguration and LoadBalancerConfiguration
 - using the kubectl apply -f to deploy
 - checked the gateway address using kubectl get gateway retail-gateway -n gateway-system look for:
    - Accepted: True
@@ -212,10 +216,12 @@ steps includes;
    - An assigned address once the ALB has been provisioned.
 - Tested the applicaton using the address
 
+
 [Demo video AWS retail app using adress](./screenshot/ALB-DNS.mp4)
 
+
 ### 04  Health check of catalog 
-- i created a [!http route](./infrastructure/manifest/catalog-tgconfig.yaml) to give access to the catalog through a target ip
+- i created a catalog-tgconfig.yaml to give access to the catalog through a target ip
 - created a Http route [!http route]
 
 (/infrastructure/manifest/retail-routes.yaml)
@@ -223,14 +229,15 @@ containing http route for  ui and catalog.The has catalog with a host name.
 
 - deploy and inspect the httroute and gateway using kubectl get gateway,httproute -A 
 
+
 [http route](./screenshot/catalog-nspect-httproute.png)
 
-[inspect httproute](./infrastructure/manifest/retail-routes.yaml)
 
 - test for catalog using using curl.exe -i `
   -H "Host: catalog-lab.example.test" `
   "http://$ALB_DNS/health"
 
+  
   [test catalogue](./screenshot/test-catalog.png)
 
 ### 05 — Progressive Delivery: Stable and Canary Deployment
@@ -251,7 +258,9 @@ The objective was to maintain an existing stable UI while introducing a second U
 - Avoided introducing competing catch-all routes
 - send 100 request after configuration.
  
+ 
  ![Demo canary vs stable](screenshot/canary-demo.mp4)
+
 
 ![Report on canary vs stable](screenshot/canary-CSV-Report.png)
 
@@ -294,8 +303,6 @@ kubectl describe service SERVICE_NAME -n NAMESPACE
 
 Screenshots and configuration examples are included to demonstrate actual implementation.
 
-| Evidence                                 | What it demonstrates |
-|---|---|
 AWS Terraform Infrastructure Overview
 canary-CSV-Report
 canary-demo
@@ -304,5 +311,4 @@ inspect-resourse-gateway-API
 portforward-deploy
 service controller
 test-catalog
----
 
