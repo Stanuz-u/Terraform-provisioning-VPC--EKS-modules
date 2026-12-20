@@ -181,7 +181,7 @@ steps includes;
 
   - Installer the ALB controller using helm and verify using kubectl get deployment aws-load-balancer-controller -n kube-system
     
-    ![alt text](screenshot/service-controller.PNG)
+    ![alt text](./screenshot/service-controller.PNG)
 
 ### AWS Load Balancer Controller
 
@@ -201,7 +201,7 @@ steps includes;
 - inspect if the pods are runing using kubectl get pod -A
 - portforward with a temporary port and port of the UI
 
-![Demo AWS retail app](screenshot/portforward-deploy.mp4)
+[Demo AWS retail app](./screenshot/portforward-deploy.mp4)
 
 ### 05 Connect Retail app-Load Balancer (ALB)-Kubernetes Gateway API.
 - create a yaml file ![alb-gateway.yaml](manifest/alb-gateway.yaml) containing configurations for GatewayClass, Gateway, HTTPRoute TargetGroupConfiguration and LoadBalancerConfiguration
@@ -212,7 +212,7 @@ steps includes;
    - An assigned address once the ALB has been provisioned.
 - Tested the applicaton using the address
 
-![Demo video AWS retail app using adress](./screenshot/ALB-DNS.mp4)
+[Demo video AWS retail app using adress](./screenshot/ALB-DNS.mp4)
 
 ### 04  Health check of catalog 
 - i created a [!http route](./infrastructure/manifest/catalog-tgconfig.yaml) to give access to the catalog through a target ip
@@ -223,15 +223,15 @@ containing http route for  ui and catalog.The has catalog with a host name.
 
 - deploy and inspect the httroute and gateway using kubectl get gateway,httproute -A 
 
-![http route](/screenshot/catalog-nspect-httproute.png)
+[http route](./screenshot/catalog-nspect-httproute.png)
 
-![inspect httproute](/infrastructure/manifest/retail-routes.yaml)
+[inspect httproute](./infrastructure/manifest/retail-routes.yaml)
 
 - test for catalog using using curl.exe -i `
   -H "Host: catalog-lab.example.test" `
   "http://$ALB_DNS/health"
 
-  ![test catalogue](screenshot/test-catalog.png)
+  [test catalogue](./screenshot/test-catalog.png)
 
 ### 05 — Progressive Delivery: Stable and Canary Deployment
 Worked on a configuration-based canary deployment for the Retail Store UI.
