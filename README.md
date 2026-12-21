@@ -178,7 +178,7 @@ steps includes;
     
 
    
-    ![alt text](./screenshot/inspect-resourse-gateway-API.png)
+    ![alt text](./screenshot/inspect-resourse-gateway-API.PNG)
 
 
 
@@ -188,6 +188,8 @@ steps includes;
     
    
     ![alt text](./screenshot/service-controller.PNG)
+
+
 
 ### AWS Load Balancer Controller
 
@@ -239,7 +241,7 @@ containing http route for  ui and catalog.The has catalog with a host name.
 
 
 
-[http route](./screenshot/catalog-nspect-httproute.png)
+[http route](./screenshot/catalog-nspect-httproute.PNG)
 
 
 
@@ -250,7 +252,7 @@ containing http route for  ui and catalog.The has catalog with a host name.
   
  
  
-  ![alt](./screenshot/test-catalog.png)
+  ![alt text](./screenshot/test-catalog.PNG)
 
 
 
@@ -277,7 +279,7 @@ The objective was to maintain an existing stable UI while introducing a second U
  ![Demo canary vs stable](screenshot/canary-demo.mp4)
 
 
-![alt](screenshot/canary-CSV-Report.png)
+![alt](screenshot/canary-CSV-Report.PNG)
 
 **Why this matters:**
 
@@ -318,12 +320,12 @@ kubectl describe service SERVICE_NAME -n NAMESPACE
 
 Screenshots and configuration examples are included to demonstrate actual implementation.
 
-AWS Terraform Infrastructure Overview
-canary-CSV-Report
-canary-demo
-catalog-nspect-httproute
-inspect-resourse-gateway-API
-portforward-deploy
-service controller
-test-catalog
+- AWS Terraform Infrastructure Overview
+- canary-CSV-Report
+- canary-demo
+- catalog-nspect-httproute
+- inspect-resourse-gateway-API
+- portforward-deploy
+- service controller
+- test-catalog
 
