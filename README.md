@@ -4,14 +4,7 @@
 
 
 ## Overview
-
-Building cloud infrastructure is one thing. Understanding how infrastructure, Kubernetes workloads, networking, and application traffic work together is another.
-
-This project is a hands-on implementation of a cloud-native Retail Store environment, focusing on infrastructure provisioning with Terraform, Kubernetes orchestration, AWS EKS, and application traffic management using Kubernetes Gateway API.
-
-The work follows the infrastructure-to-application delivery process, beginning with Terraform infrastructure design and extending to Kubernetes workload configuration, Gateway API routing, and canary deployment.
-
-A significant part of the project involved troubleshooting configuration and integration issues across Terraform, AWS, Kubernetes, and Gateway API.
+This project demonstrates end-to-end cloud-native delivery for a Retail Store application on AWS EKS. It covers provisioning infrastructure with Terraform, orchestrating Kubernetes workloads, managing traffic and canary deployments via the Kubernetes Gateway API, and troubleshooting integration configurations across the stack.
 
 **The central engineering objective was to understand and implement the components required to run and manage a containerized application in a cloud environment.**
 
