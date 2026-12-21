@@ -59,20 +59,17 @@ A significant part of the project involved troubleshooting configuration and int
 
 ## Technology Stack
 
-| Engineering area                       | Technologies |
-- | Cloud infrastructure                 | AWS |
-- | Infrastructure as Code               | Terraform |
-- | Remote state                         | Amazon S3 |
-- | Containerization                     | Docker |
-- | Container orchestration              | Kubernetes |
-- | Managed Kubernetes                   | Amazon EKS |
-- | Kubernetes packaging                 | Helm |
-- | Application networking               | Kubernetes Gateway API |
-- | Traffic routing                      | Gateway, HTTPRoute |
-- | Monitoring tools                     | Prometheus, Grafana |
-- | Version control                      | Git, GitHub |
+-  AWS 
+-  Terraform 
+-  Amazon S3 
+-  Docker 
+-  Kubernetes 
+-  Amazon EKS 
+-  Helm 
+-  Kubernetes Gateway API              
+-  Prometheus, Grafana 
+-  Git, GitHub 
 
----
 
 ## Engineering Implementation
 
@@ -110,8 +107,6 @@ retail-store-devops/
 ├── .gitignore
 └── README.md
 ```
-
-
 
 ## — Boostrap (S3 bucket teraform_state)
 
@@ -153,7 +148,11 @@ EBS CSI Driver integration using IAM Roles for Service Accounts (IRSA).
 An encrypted gp3 StorageClass with WaitForFirstConsumer.
 Connect the private suubnet to the EKS
 
+
+
 ![alt text](./screenshot/AWS-Terraform-Infrastructure-Overview.PNG)
+
+
 
 ## Validation Workflow
 
@@ -177,13 +176,17 @@ steps includes;
     Verify using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
     - kubectl api-resources --api-group=gateway.k8s.aws for TargetGroupConfiguration, LoadBalancerConfiguration
     
-    
+
+   
     ![alt text](./screenshot/inspect-resourse-gateway-API.png)
+
+
 
   
   - Installer the ALB controller using helm and verify using kubectl get deployment aws-load-balancer-controller -n kube-system
     
     
+   
     ![alt text](./screenshot/service-controller.PNG)
 
 ### AWS Load Balancer Controller
@@ -204,6 +207,7 @@ steps includes;
 - inspect if the pods are runing using kubectl get pod -A
 - portforward with a temporary port and port of the UI
 
+
 [Demo AWS retail app](./screenshot/portforward-deploy.mp4)
 
 
@@ -217,7 +221,11 @@ steps includes;
 - Tested the applicaton using the address
 
 
+
+
 [Demo video AWS retail app using adress](./screenshot/ALB-DNS.mp4)
+
+
 
 
 ### 04  Health check of catalog 
@@ -230,7 +238,9 @@ containing http route for  ui and catalog.The has catalog with a host name.
 - deploy and inspect the httroute and gateway using kubectl get gateway,httproute -A 
 
 
+
 [http route](./screenshot/catalog-nspect-httproute.png)
+
 
 
 - test for catalog using using curl.exe -i `
@@ -238,7 +248,12 @@ containing http route for  ui and catalog.The has catalog with a host name.
   "http://$ALB_DNS/health"
 
   
-  [test catalogue](./screenshot/test-catalog.png)
+ 
+ 
+  ![alt](./screenshot/test-catalog.png)
+
+
+
 
 ### 05 — Progressive Delivery: Stable and Canary Deployment
 Worked on a configuration-based canary deployment for the Retail Store UI.
@@ -262,7 +277,7 @@ The objective was to maintain an existing stable UI while introducing a second U
  ![Demo canary vs stable](screenshot/canary-demo.mp4)
 
 
-![Report on canary vs stable](screenshot/canary-CSV-Report.png)
+![alt](screenshot/canary-CSV-Report.png)
 
 **Why this matters:**
 
