@@ -8,6 +8,7 @@ This project demonstrates end-to-end cloud-native delivery for a Retail Store ap
 
 **The central engineering objective was to understand and implement the components required to run and manage a containerized application in a cloud environment.**
 
+
 ## Architecture and Engineering Workflow
 
 ```text
@@ -142,9 +143,13 @@ An encrypted gp3 StorageClass with WaitForFirstConsumer.
 Connect the private suubnet to the EKS
 
 
-![alt text](./screenshot/AWS-Terraform-Infrastructure-Overview.PNG)
+**Terraform Architecture**
+
+![alt text](./screenshot/Terraform-Architecture.PNG)
 
 
+
+**TerraformOutput**
 
 ![alt text](./screenshot/terraform-output.PNG)
 
