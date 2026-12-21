@@ -145,7 +145,7 @@ Connect the private suubnet to the EKS
 
 **Terraform Architecture**
 
-![alt text](./screenshot/Terraform-Architecture.PNG)
+![alt text](./screenshot/Terraform-Architecture.png)
 
 
 
