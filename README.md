@@ -149,8 +149,13 @@ An encrypted gp3 StorageClass with WaitForFirstConsumer.
 Connect the private suubnet to the EKS
 
 
-
 ![alt text](./screenshot/AWS-Terraform-Infrastructure-Overview.PNG)
+
+
+
+![alt text](./screenshot/terraform-output.PNG)
+
+
 
 
 
