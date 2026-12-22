@@ -115,6 +115,9 @@ retail-store-devops/
 
 The bootstrap infrastructure is maintained separately because the remote state bucket must remain available while the main infrastructure is being managed or destroyed.
 
+**Why S3 state locking using use_lockfile = true matters**
+It stops two people from running Terraform at the same time and breaking your infrastructure, without needing DynamoDB.
+
 
 ## — AWS Networking (VPC) and EKS Infrastructure
 
