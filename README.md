@@ -296,10 +296,10 @@ Canary deployment provides a way to introduce application changes gradually whil
 - Enabled Alertmanager, Node Exporter and Kube State Metrics for cluster monitoring.
 - Configured Grafana and Prometheus as private ClusterIP services and accessed them through port forwarding.
 
- [Demo canary vs stable](screenshot/grafana-demo.mp4)
+ [Demo grafana](screenshot/grafana-demo.mp4)
 
 
- [Demo canary vs stable](screenshot/canary-demo.mp4)
+ [Demo prometheus](screenshot/prometheus-demo.mp4)
 
 
 
@@ -341,7 +341,7 @@ kubectl port-forward -n monitoring svc/obs-grafana 3000:80
 
 kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090:9090
 
-### 06 Troubleshooting and Technical Problem Solving
+### 07 Troubleshooting and Technical Problem Solving
 **What broke**: 
 - One of the Retail Store microservice pods (ui pod) remained in the Pending state because the existing worker node capacity was insufficient to accommodate the workload.
 
