@@ -296,6 +296,13 @@ Canary deployment provides a way to introduce application changes gradually whil
 - Enabled Alertmanager, Node Exporter and Kube State Metrics for cluster monitoring.
 - Configured Grafana and Prometheus as private ClusterIP services and accessed them through port forwarding.
 
+<video controls src="screenshot/prometheus demo.mp4" title="Title"></video>
+
+
+<video controls src="screenshot/grafana demo.mp4" title="Title"></video>
+
+
+
 - Verified monitoring components, persistent storage and Prometheus scrape targets.
 - Configured ServiceMonitor discovery for ui (/actuator/prometheus) and catalog (/metrics) with matching labels, fixed YAML indentation, and confirmed both targets are UP on localhost:8081.
 
@@ -313,7 +320,7 @@ Canary deployment provides a way to introduce application changes gradually whil
  
  **Coomand used for monitoring and virtualization setup**
  
- kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+ kubectl create namespace monitoring -o yaml | kubectl apply -f -
 kubectl -n monitoring create secret generic grafana-admin-credentials \
   --from-literal=admin-user=admin \
   --from-literal=admin-password='<strong-random-password>' \
