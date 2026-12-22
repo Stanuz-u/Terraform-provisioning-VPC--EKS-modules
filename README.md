@@ -133,14 +133,14 @@ Worked on the Terraform configuration for the AWS infrastructure required to sup
 - Kubernetes subnet tags for load balancer discovery.
 
 "*EKS**
-Two on-demand m7.large worker nodes (2 vCPUs and  2GiB RAM each).
-Minimum, desired and maximum node sizes of 2/2/3.
-EKS cluster access entries.
-IAM roles and permissions.
-Core Kubernetes add-ons: VPC CNI, CoreDNS and kube-proxy.
-EBS CSI Driver integration using IAM Roles for Service Accounts (IRSA).
-An encrypted gp3 StorageClass with WaitForFirstConsumer.
-Connect the private suubnet to the EKS
+- Two on-demand m7.large worker nodes (2 vCPUs and  2GiB RAM each).
+- Minimum, desired and maximum node sizes of 2/2/3.
+- EKS cluster access entries.
+- IAM roles and permissions.
+- Core Kubernetes add-ons: VPC CNI, CoreDNS and kube-proxy.
+- EBS CSI Driver integration using IAM Roles for Service Accounts (IRSA).
+- An encrypted gp3 StorageClass with WaitForFirstConsumer.
+- Connect the private suubnet to the EKS
 
 
 **Terraform Architecture**
@@ -289,6 +289,49 @@ The objective was to maintain an existing stable UI while introducing a second U
 Canary deployment provides a way to introduce application changes gradually while maintaining an existing version. Gateway API weighted routing provides control over how traffic is distributed between the two backends.
 
 ---
+### 06 Monitoring and Observability
+- Deployed Prometheus and Grafana on Amazon EKS using the Helm kube-prometheus-stack chart.
+- Configured Prometheus with 24-hour data retention and 10Gi persistent storage backed by AWS EBS gp3.
+- Secured Grafana admin credentials using a Kubernetes Secret.
+- Enabled Alertmanager, Node Exporter and Kube State Metrics for cluster monitoring.
+- Configured Grafana and Prometheus as private ClusterIP services and accessed them through port forwarding.
+
+- Verified monitoring components, persistent storage and Prometheus scrape targets.
+- Configured ServiceMonitor discovery for ui (/actuator/prometheus) and catalog (/metrics) with matching labels, fixed YAML indentation, and confirmed both targets are UP on localhost:8081.
+
+![alt text](./screenshot/target-catalog.PNG)
+
+
+![alt text](./screenshot/target-UI.PNG)
+
+
+ - Used http_server_requests_seconds_* (status) for ui and gin_* (code) for catalog.
+- Dashboard & JSON: Exported the 7-panel Retail UI & Catalog Only Grafana JSON covering CPU, memory, restarts, up, request rate, 5xx ratio, and latency with live traffic data.
+
+
+![alt text](./screenshot/grafana-dashboard-with-panel.PNG)
+ 
+ **Coomand used for monitoring and virtualization setup**
+ kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n monitoring create secret generic grafana-admin-credentials \
+  --from-literal=admin-user=admin \
+  --from-literal=admin-password='<strong-random-password>' \
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n monitoring get secret grafana-admin-credentials
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+export MONITORING_CHART="96.9.1"
+helm upgrade --install obs prometheus-community/kube-prometheus-stack \
+  -n monitoring --create-namespace --version "$MONITORING_CHART" \
+  -f monitoring/values.yaml
+helm -n monitoring status obs
+
+kubectl get pods,svc,pvc -n monitoring
+
+kubectl port-forward -n monitoring svc/obs-grafana 3000:80
+
+kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090:9090
 
 ### 06 Troubleshooting and Technical Problem Solving
 **What broke**: 
@@ -331,4 +374,5 @@ Screenshots and configuration examples are included to demonstrate actual implem
 - portforward-deploy
 - service controller
 - test-catalog
-
+- target-catalog
+- target-UI

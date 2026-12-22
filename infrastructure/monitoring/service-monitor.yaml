@@ -1,0 +1,57 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+
+metadata:
+  name: ui
+  namespace: retail
+  labels:
+    release: obs
+
+spec:
+  namespaceSelector:
+    matchNames:
+      - retail
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: service
+      app.kubernetes.io/instance: ui
+      app.kubernetes.io/name: ui
+      app.kubernetes.io/owner: retail-store-sample
+      version: stable
+
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      scheme: http
+      interval: 30s
+
+---
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+
+metadata:
+  name: catalog
+  namespace: retail
+  labels:
+    release: obs
+
+spec:
+  namespaceSelector:
+    matchNames:
+      - retail
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: service
+      app.kubernetes.io/instance: catalog
+      app.kubernetes.io/name: catalog
+      app.kubernetes.io/owner: retail-store-sample
+
+  endpoints:
+    - port: http
+      path: /metrics
+      scheme: http
+      interval: 30s
