@@ -309,12 +309,12 @@ Canary deployment provides a way to introduce application changes gradually whil
 
 **Prometheus Target catalog**
 
-![alt text](./screenshot/[target catalog].PNG)
+![alt text](./screenshot/target%20catalog.PNG)
 
 
 **Prometheus Target UI**
 
-![alt text](./screenshot/[target UI].PNG)
+![alt text](./screenshot/target%20UI.PNG)
 
 
  - Used http_server_requests_seconds_* (status) for ui and gin_* (code) for catalog.
