@@ -307,8 +307,12 @@ Canary deployment provides a way to introduce application changes gradually whil
 - Verified monitoring components, persistent storage and Prometheus scrape targets.
 - Configured ServiceMonitor discovery for ui (/actuator/prometheus) and catalog (/metrics) with matching labels, fixed YAML indentation, and confirmed both targets are UP on localhost:8081.
 
+**Prometheus Target catalog**
+
 ![alt text](./screenshot/target-catalog.PNG)
 
+
+**Prometheus Target UI**
 
 ![alt text](./screenshot/target-UI.PNG)
 
