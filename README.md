@@ -229,7 +229,7 @@ steps includes;
 
 
 
-[Demo video AWS retail app using adress](./screenshot/ALB-DNS.mp4)
+[Demo video AWS retail app using address](./screenshot/ALB-DNS.mp4)
 
 
 
@@ -309,12 +309,12 @@ Canary deployment provides a way to introduce application changes gradually whil
 
 **Prometheus Target catalog**
 
-![alt text](./screenshot/target-catalog.PNG)
+![alt text](./screenshot/[target catalog].PNG)
 
 
 **Prometheus Target UI**
 
-![alt text](./screenshot/target-UI.PNG)
+![alt text](./screenshot/[target UI].PNG)
 
 
  - Used http_server_requests_seconds_* (status) for ui and gin_* (code) for catalog.
