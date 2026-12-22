@@ -178,6 +178,7 @@ steps includes;
   - installed Gateway API resources in from of CRDs
     Verify using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
     - kubectl api-resources --api-group=gateway.k8s.aws for TargetGroupConfiguration, LoadBalancerConfiguration
+- created a aws-lbc-sa.yaml to give AWS Load Balancer Controller an identity that allows it to access AWS services securely.
     
 
    
