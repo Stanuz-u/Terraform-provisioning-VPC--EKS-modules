@@ -312,6 +312,7 @@ Canary deployment provides a way to introduce application changes gradually whil
 ![alt text](./screenshot/grafana-dashboard-with-panel.PNG)
  
  **Coomand used for monitoring and virtualization setup**
+ 
  kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
 kubectl -n monitoring create secret generic grafana-admin-credentials \
   --from-literal=admin-user=admin \
