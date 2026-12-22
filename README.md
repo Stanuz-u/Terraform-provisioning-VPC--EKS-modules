@@ -208,7 +208,7 @@ steps includes;
 ### 04 Depoloyment of Retail Applocation 
 - Created four namespaceswhich inccludes; ratail (make retail gateway acess enabled), gateway-system, monitoring and Testing then verify using Kubectl get nasmespace
 - Extract the AWS retail application manefest and added retail namespacece on each commponent
-- Al service usses the ClusterIP (internal service) 
+- All service usses the ClusterIP (internal service) 
 - Apply for deployment using kubectl apply -f file.yaml 
 - inspect if the pods are runing using kubectl get pod -A
 - portforward with a temporary port and port of the UI
@@ -321,7 +321,7 @@ Canary deployment provides a way to introduce application changes gradually whil
 - Dashboard & JSON: Exported the 7-panel Retail UI & Catalog Only Grafana JSON covering CPU, memory, restarts, up, request rate, 5xx ratio, and latency with live traffic data.
 
 
-![alt text](./screenshot/grafana-dashboard-with-panel.PNG)
+![alt text](./screenshot/grafana%20dashboard%20with%20panel.PNG)
  
  **Coomand used for monitoring and virtualization setup**
  
