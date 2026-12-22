@@ -279,7 +279,7 @@ The objective was to maintain an existing stable UI while introducing a second U
 - send 100 request after configuration.
  
  
- ![Demo canary vs stable](screenshot/canary-demo.mp4)
+ [Demo canary vs stable](screenshot/canary-demo.mp4)
 
 
 ![alt](screenshot/canary-CSV-Report.PNG)
@@ -296,10 +296,10 @@ Canary deployment provides a way to introduce application changes gradually whil
 - Enabled Alertmanager, Node Exporter and Kube State Metrics for cluster monitoring.
 - Configured Grafana and Prometheus as private ClusterIP services and accessed them through port forwarding.
 
-<video controls src="screenshot/prometheus demo.mp4" title="Title"></video>
+ [Demo canary vs stable](screenshot/grafana-demo.mp4)
 
 
-<video controls src="screenshot/grafana demo.mp4" title="Title"></video>
+ [Demo canary vs stable](screenshot/canary-demo.mp4)
 
 
 
