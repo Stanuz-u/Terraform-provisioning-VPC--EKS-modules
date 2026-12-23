@@ -95,6 +95,7 @@ retail-store-devops/
 │   ├── Manifest/
 │   ├── Helm/
 │   ├── policies/
+├   ├── monitoring/
 │   
 │
 ├── screenshots/
