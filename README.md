@@ -135,7 +135,7 @@ Worked on the Terraform configuration for the AWS infrastructure required to sup
 - Route tables for traffic management.
 - Kubernetes subnet tags for load balancer discovery.
 
-"*EKS**
+**EKS**
 - Two on-demand m7.large worker nodes (2 vCPUs and  2GiB RAM each).
 - Minimum, desired and maximum node sizes of 2/2/3.
 - EKS cluster access entries.
@@ -172,7 +172,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-### 03  Configuration of the AWS load balancer controller
+### 02  Configuration of the AWS load balancer controller
 Install it to  to read my gateway API resource, create and manages the AWS load balancer
 steps includes; 
  - install IAM policy to help create and manage the AWs load balancer and also already create IAM role since its eneble  from the cluster using Invoke-WebRequest `
@@ -208,7 +208,7 @@ steps includes;
 - IAM authentication: IRSA
 - ALB Gateway API: Enabled
 
-### 04 Depoloyment of Retail Applocation 
+### 03 Depoloyment of Retail Applocation 
 - Created four namespaceswhich inccludes; ratail (make retail gateway acess enabled), gateway-system, monitoring and Testing then verify using Kubectl get nasmespace
 - Extract the AWS retail application manefest and added retail namespacece on each commponent
 - All service usses the ClusterIP (internal service) 
@@ -220,7 +220,7 @@ steps includes;
 [Demo AWS retail app](./screenshot/portforward-deploy.mp4)
 
 
-### 05 Connect Retail app-Load Balancer (ALB)-Kubernetes Gateway API.
+### 04 Connect Retail app-Load Balancer (ALB)-Kubernetes Gateway API.
 - Created a yaml file alb-gateway.yaml containing configurations for GatewayClass, Gateway, HTTPRoute TargetGroupConfiguration and LoadBalancerConfiguration
 - using the kubectl apply -f to deploy
 - checked the gateway address using kubectl get gateway retail-gateway -n gateway-system look for:
@@ -237,7 +237,7 @@ steps includes;
 
 
 
-### 04  Health check of catalog 
+### 05  Health check of catalog 
 - i created a catalog-tgconfig.yaml to give access to the catalog through a target ip
 - created a Http route [!http route]
 
@@ -264,7 +264,7 @@ containing http route for  ui and catalog.The has catalog with a host name.
 
 
 
-### 05 — Progressive Delivery: Stable and Canary Deployment
+### 06 — Progressive Delivery: Stable and Canary Deployment
 Worked on a configuration-based canary deployment for the Retail Store UI.
 
 The objective was to maintain an existing stable UI while introducing a second UI version and controlling traffic distribution through HTTPRoute.
@@ -293,7 +293,7 @@ The objective was to maintain an existing stable UI while introducing a second U
 Canary deployment provides a way to introduce application changes gradually while maintaining an existing version. Gateway API weighted routing provides control over how traffic is distributed between the two backends.
 
 ---
-### 06 Monitoring and Observability
+### 07 Monitoring and Observability
 - Deployed Prometheus and Grafana on Amazon EKS using the Helm kube-prometheus-stack chart.
 - Configured Prometheus with 24-hour data retention and 10Gi persistent storage backed by AWS EBS gp3.
 - Secured Grafana admin credentials using a Kubernetes Secret.
@@ -349,7 +349,7 @@ kubectl port-forward -n monitoring svc/obs-grafana 3000:80
 
 kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090:9090
 
-### 07 Troubleshooting and Technical Problem Solving
+### 08 Troubleshooting and Technical Problem Solving
 **What broke**: 
 - One of the Retail Store microservice pods (ui pod) remained in the Pending state because the existing worker node capacity was insufficient to accommodate the workload.
 
