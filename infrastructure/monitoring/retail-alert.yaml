@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: retail-target-down-alert
+  namespace: monitoring   # change if your Prometheus CRD lives elsewhere
+  labels:
+    release: obs
+spec:
+  groups:
+  - name: retail-availability
+    rules:
+    - alert: RetailTargetDown
+      expr: up{job=~".*canary.*|.*retail.*"} == 0 or absent(up{job=~".*canary.*"})
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Monitored retail target is down or missing"
+        description: "The test/canary service stopped reporting metrics for 1 minute."
