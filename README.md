@@ -349,23 +349,34 @@ kubectl port-forward -n monitoring svc/obs-grafana 3000:80
 
 kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090:9090
 
+## Task 10 — Load Testing, Alerts 
+
+- **Controlled Load Test:** Ran a 3-minute load test (2–5 req/s) against the ALB and compared baseline vs. load metrics (CPU, memory, latency, and errors) in Grafana. 
+
+**Report**
+![alt text](./screenshot/grafana%20report.PNG)
+
+**Baseline:**
+![alt text](./screenshot/baseline.PNG)
+
+![alt text](./screenshot/latency.PNG)
+
+**load test**
+
+![alt text](./screenshot/load.PNG)
+
+![alt text](./screenshot/load-test.PNG)
+
+- **PrometheusRule & Alertmanager Setup:** Created the `RetailTargetDown` alert rule (`retail-alert.yaml`) with the matching `release: obs` label selector so Prometheus loaded it and delivered alerts to Alertmanager.
+
 ### 08 Troubleshooting and Technical Problem Solving
-**What broke**: 
-- One of the Retail Store microservice pods (ui pod) remained in the Pending state because the existing worker node capacity was insufficient to accommodate the workload.
+- **UI Pod Stuck in `Pending`:** Insufficient worker node capacity kept the `ui` pod from scheduling. Diagnosed via `kubectl describe pod` and fixed by scaling up the EKS managed node group EC2 instance type.
 
-**How we fixed it**: 
-- Inspected the pod status.
-- Investigated scheduling events using kubectl describe pod.
-- Identified insufficient worker-node resources as the scheduling constraint.
-- Reviewed the EKS managed node group instance configuration.
-- Solution:
-Scaled up the EC2 instance type used by the EKS worker node group to provide additional compute resources. 
+- **Canary `ui-v2` Returning `503`:** A mismatched Service selector left `endpoints/ui-v2` as `<none>`. Fixed by updating the selector to match the pod labels (`app.kubernetes.io/name: ui-v2`, `version: canary`) and re-applying.
 
-**What broke**: 
-- Your ui-v2 Service had the wrong label selector in Kubernetes, leaving it disconnected from your running orange canary pod (endpoints/ui-v2 was <none>). Whenever you routed traffic to ui-v2, the load balancer hit an empty service with error 503 the site failed.
+- **Missing Target & `RetailTargetDown` Alert:** Scaling the canary deployment to `0` cleared its endpoints and triggered `RetailTargetDown` in Alertmanager. Fixed by scaling back to `1`, confirming endpoint/ingress recovery, and verifying the alert resolved.
 
-**How we fixed it**: 
-- We updated Service/ui-v2's selector labels to match your ui-v2 pod (app.kubernetes.io/name: ui-v2 and version: canary) and re-applied it,  so canary traffic routes cleanly.
+![alt text](./screenshot/alert.PNG)
 
 **Diagnostic commands:**
 
@@ -375,6 +386,7 @@ kubectl get deployments -A
 kubectl get services -A
 kubectl describe pod POD_NAME -n NAMESPACE
 kubectl describe service SERVICE_NAME -n NAMESPACE
+kubectl scale deployment DEPLOYMANT_NAME -n NAMESPACE --replicas=1
 ```
 
 
