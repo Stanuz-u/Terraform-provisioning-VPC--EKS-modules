@@ -289,6 +289,7 @@ The objective was to maintain an existing stable UI while introducing a second U
 
 ![alt](screenshot/canary-CSV-Report.PNG)
 
+
 **Why this matters:**
 
 Canary deployment provides a way to introduce application changes gradually while maintaining an existing version. Gateway API weighted routing provides control over how traffic is distributed between the two backends.
@@ -358,6 +359,7 @@ kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090
 ![alt text](./screenshot/grafana%20report.PNG)
 
 **Baseline:**
+
 ![alt text](./screenshot/baseline.PNG)
 
 ![alt text](./screenshot/latency.PNG)
